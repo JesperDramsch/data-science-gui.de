@@ -1,10 +1,38 @@
+# Quarterly, grouped version updates and immediate, grouped security fixes,
+# from the template in JesperDramsch/claude-tools
+# (coding/skills/ci-minutes/references/dependabot.yml), whose ci-minutes skill
+# lists each repo's cadence. The schedule and cooldown apply to version updates
+# only; security updates open as soon as an advisory lands.
+# Options: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+
 version: 2
 updates:
-- package-ecosystem: "pip"
-  directory: "/"
-  schedule:
-    interval: "daily"
-- package-ecosystem: "github-actions"
-  directory: "/"
-  schedule:
-    interval: "daily"
+  # The dependencies live in notebooks/environment.yml. The pip entry at the
+  # root that this replaces had no manifest to read.
+  - package-ecosystem: "conda"
+    directory: "/notebooks"
+    schedule:
+      interval: "quarterly"
+    cooldown:
+      default-days: 7
+    groups:
+      conda:
+        applies-to: version-updates
+        patterns: ["*"]
+      conda-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "quarterly"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns: ["*"]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
