@@ -1,7 +1,5 @@
-# Quarterly, grouped version updates and immediate, grouped security fixes,
-# from the template in JesperDramsch/claude-tools
-# (coding/skills/ci-minutes/references/dependabot.yml), whose ci-minutes skill
-# lists each repo's cadence. The schedule and cooldown apply to version updates
+# Quarterly, grouped version updates and immediate, grouped security fixes:
+# one PR per ecosystem per run, skipping releases younger than a week. The schedule and cooldown apply to version updates
 # only; security updates open as soon as an advisory lands.
 # Options: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 
